@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>민경태</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f1f1;
+  margin: 0;
+}
+
+.header {
+  background-color: #333;
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.content {
+  background-color: white;
+  padding: 20px;
+  margin: 20px;
+}
+
+/* 사진(왼쪽) + 글(오른쪽) */
+.profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.profile .text {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* 타임라인 */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0 0;
+  border-left: 3px solid #04AA6D;
+}
+
+.timeline li {
+  margin-left: 15px;
+  padding: 0 0 20px 15px;
+  position: relative;
+}
+
+.timeline li::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: #04AA6D;
+  border-radius: 50%;
+  position: absolute;
+  left: -22px;
+  top: 4px;
+}
+
+.timeline .year {
+  font-weight: bold;
+  color: #04AA6D;
+}
+
+.button {
+  background-color: #04AA6D;
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+
+.button:hover {
+  background-color: #3e8e41;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  color: gray;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Hello, World</h1>
+  <p>우석대학교 정보보안학과 120250156</p>
+</div>
+
+<div class="content">
+  <h2>소개</h2>
+
+  <div class="profile">
+    <img id="slide" src="img1.jpg" width="300">
+
+    <div class="text">
+      <p>안녕하세요 정보보안학과 2학년 민경태입니다.<br>
+      보안 쪽보단 개발에 관심이 많습니다. 감사합니다.</p>
+
+      <ul class="timeline">
+        <li><span class="year">2025년</span><br>우석대학교 정보보안학과 입학</li>
+        <li><span class="year">2026년</span><br>2학년 진학, 웹 개발 공부 시작</li>
+        <li><span class="year">2026년</span><br>COS 동아리 홈페이지 개발 참여</li>
+        <li><span class="year">현재</span><br>웹 보안과 개발을 함께 공부 중</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <h2>자격증</h2>
+
+  <ul class="timeline">
+    <li><span class="year">2020 ~ 2022년</span><br>한식, 중식, 일식, 조주, 복어, 바리스타 취득</li>
+    <li><span class="year">2022년</span><br>태권도 3단 취득</li>
+  </ul>
+</div>
+
+<div class="content">
+  <h2>사이트</h2>
+  <a href="survey.html" class="button" target="_blank">설문조사 하러 가기</a>
+</div>
+
+<div class="footer">
+  <p>© 2026 120250156 COS Homepage</p>
+</div>
+
+<script>
+// 반복할 사진 4장
+var images = ["img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg"];
+var index = 0;
+
+// 2초마다 사진 바꾸기
+setInterval(function () {
+  index = index + 1;
+  if (index >= images.length) {
+    index = 0;
+  }
+  document.getElementById("slide").src = images[index];
+}, 2000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>설문조사</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f1f1;
+  margin: 0;
+}
+
+.header {
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.content {
+  background-color: white;
+  padding: 20px;
+  margin: 20px;
+}
+
+.button {
+  background-color: #04AA6D;
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 설문 버튼을 감싸는 영역 (기준점) */
+.trap {
+  position: relative;
+  display: inline-block;
+}
+
+/* 설문 버튼 위에 덮이는 가짜 송금 버튼 */
+.fake {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: red;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;          /* 평소엔 투명해서 안 보임 */
+}
+
+/* 공격자 시점을 켜면 반투명하게 보임 */
+.reveal .fake {
+  opacity: 0.6;
+}
+
+.warning {
+  background-color: #ffcccc;
+  border: 2px solid red;
+  color: #a00;
+  padding: 20px;
+  margin: 20px;
+  font-weight: bold;
+  display: none;       /* 처음엔 숨김 */
+}
+
+.info {
+  background-color: #eef;
+  padding: 15px 20px;
+  margin: 20px;
+  font-size: 14px;
+  display: none;       /* 처음엔 숨김 */
+}
+
+.reveal-box {
+  background-color: white;
+  padding: 15px 20px;
+  margin: 20px;
+  display: none;       /* 처음엔 숨김 (제출 후에 나타남) */
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>설문조사</h1>
+</div>
+
+<div class="content" id="box">
+
+  <h3>당신이 가장 좋아하는 사람은?</h3>
+  <p>(본인은 선택할 수 없음)</p>
+  <input type="radio" name="fav"> 1. 정명근<br>
+  <input type="radio" name="fav"> 2. 민경태<br>
+  <input type="radio" name="fav"> 3. 서명신<br>
+  <input type="radio" name="fav"> 4. 이시후<br>
+  <input type="radio" name="fav"> 5. 성주현<br>
+  <input type="radio" name="fav"> 6. 심유송<br><br>
+
+  <!-- 설문 '제출' 버튼 위에 가짜 '송금' 버튼이 덮여 있음 -->
+  <div class="trap">
+    <button class="button">제출</button>
+    <button class="fake" onclick="showWarning()">송금</button>
+  </div>
+
+</div>
+
+<div class="warning" id="warning">
+  ⚠️ 방금 누른 건 '제출'이 아니라 숨겨진 '송금' 버튼이었습니다!<br>
+ 헤헷 명근이형 야미 ㅋ
+</div>
+
+<div class="info" id="info">
+  (이 페이지는 교육용 데모라 실제로는 아무 일도 일어나지 않습니다.)
+</div>
+
+<div class="reveal-box" id="revealBox">
+  <label>
+    <input type="checkbox" onclick="toggleReveal()"> 공격자 시점 보기 (숨은 버튼 드러내기)
+  </label>
+</div>
+
+<script>
+function showWarning() {
+  document.getElementById("warning").style.display = "block";
+  document.getElementById("info").style.display = "block";
+  document.getElementById("revealBox").style.display = "block";
+}
+
+function toggleReveal() {
+  document.getElementById("box").classList.toggle("reveal");
+}
+</script>
+
+</body>
+</html>
