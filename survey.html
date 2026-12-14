@@ -18,6 +18,11 @@ body {
   text-align: center;
 }
 
+/* 제목을 눌러도 글자가 드래그로 선택되지 않게 */
+#title {
+  user-select: none;
+}
+
 .content {
   background-color: white;
   padding: 20px;
@@ -88,7 +93,7 @@ body {
 <body>
 
 <div class="header">
-  <h1>설문조사</h1>
+  <h1 id="title">설문조사</h1>
 </div>
 
 <div class="content" id="box">
@@ -135,6 +140,18 @@ function showWarning() {
 function toggleReveal() {
   document.getElementById("box").classList.toggle("reveal");
 }
+
+// 제목 "설문조사"를 1.5초 안에 4번 누르면 게임 페이지로 이동
+var count = 0;
+var timer;
+document.getElementById("title").addEventListener("click", function () {
+  count = count + 1;
+  clearTimeout(timer);
+  timer = setTimeout(function () { count = 0; }, 1500);
+  if (count === 4) {
+    location.href = "game.html";
+  }
+});
 </script>
 
 </body>
